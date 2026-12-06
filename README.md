@@ -52,8 +52,8 @@ dinov3-plant-disease-augmentation/
 │   └── reproduce_tables_and_figures.py       # Stage 6: Regenerates all paper figures & tables from CSVs
 ├── notebooks/
 │   ├── 01_masking_e1_and_eca_e2.ipynb        # Original Google Colab notebook (E1 masks + E2 ECA)
-│   ├── 02_aqa_v9_e3.ipynb                    # Original Google Colab notebook (E3 AQA V9)
-│   └── 03_aqa_v9_e4_combined.ipynb           # Original Google Colab notebook (E4 ECA -> AQA V9)
+│   ├── 02_aqa_v9_e3.ipynb                    # Original Google Colab notebook (E3 AQA)
+│   └── 03_aqa_v9_e4_combined.ipynb           # Original Google Colab notebook (E4 ECA -> AQA)
 ├── results/
 │   ├── REKAP_ALL_EXPERIMENTS_E1_to_E5.csv    # Final 3-seed results (E1–E5 on PlantDoc & PlantCity)
 │   ├── statistical_significance_tests.csv    # Paired bootstrap 95% CI, McNemar chi^2, Holm p-values
