@@ -1,0 +1,51 @@
+# Large datasets & augmented image folders (never commit raw images)
+data/
+datasets/
+Masks*/
+Context Pools/
+Data Train*/
+Data Test*/
+*.jpg
+*.jpeg
+*.bmp
+*.tif
+*.tiff
+*.webp
+
+# Keep publication figures in results/figures/
+!results/figures/*.png
+
+# Model weights, feature caches, and large binaries
+*.pth
+*.pt
+*.onnx
+*.bin
+*.safetensors
+*.ckpt
+*.npy
+*.npz
+*.h5
+
+# Python & Jupyter artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+token.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
