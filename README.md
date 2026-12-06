@@ -11,7 +11,7 @@ Deep learning models reach >99% accuracy on controlled laboratory leaf datasets 
 - **E1 (Baseline):** Unmodified PlantVillage laboratory images (n_train = 1,868; n_val = 467).
 - **E2 (+ECA):** PlantVillage with mask-restricted Environmental-Context Augmentation (`rembg` `u2net` leaf masks + 449 VegAnn natural vegetation backgrounds, mild framing, and lesion-protected multi-leaf recomposition).
 - **E3 (+AQA):** PlantVillage with global Acquisition-Quality Augmentation (down-sampling, Gaussian blur, directional motion blur, Gaussian sensor noise, and brightness/contrast shifts).
-- **E4 (+ECA -> AQA):** Sequential combination applying AQA V9 onto E2 images using matched per-image SHA-256 seeds.
+- **E4 (+ECA -> AQA):** Sequential combination applying AQA onto E2 images using matched per-image SHA-256 seeds.
 - **E5 (Field Reference):** Unaugmented real-field PlantSeg images (n_train = 1,488; n_val = 373).
 
 All five conditions are evaluated over **3 random seeds** on two strictly unseen external field test sets — **PlantDoc** (17 classes, n = 1,174) and **PlantCity** (6 overlapping classes evaluated inside the full 17-class head, n = 428) — using Macro-F1 (primary), Weighted-F1, Accuracy, Balanced Accuracy, paired bootstrap 95% CIs, Holm–Bonferroni corrected McNemar tests, and pixel-level Wasserstein-1 shift analysis across 10,562 images.
@@ -25,7 +25,7 @@ All five conditions are evaluated over **3 random seeds** on two strictly unseen
 | **Nazhira Alifa Prasetya** | 5003241052 | Frozen DINOv3 feature extraction, linear classifier training, shift & statistical evaluation |
 | **Gregorius Sebastian Maitimo** | 5003241100 | Frozen DINOv3 feature extraction, linear classifier training, multi-seed experiments |
 | **Prasasti Ratu Kinasih** | 5003241041 | Environmental-Context Augmentation (ECA) pipeline & leaf masking |
-| **Stanislaus Wisnu Putra Yovianto** | 5003241170 | Acquisition-Quality Augmentation (AQA/EQA V9) & sequential E4 pipeline |
+| **Stanislaus Wisnu Putra Yovianto** | 5003241170 | Acquisition-Quality Augmentation (AQA/EQA) & sequential E4 pipeline |
 
 ---
 
@@ -40,13 +40,13 @@ dinov3-plant-disease-augmentation/
 ├── configs/
 │   ├── classes_17.json                       # Canonical 17-class mapping (7 species) & split counts
 │   ├── eca_e2_config.yaml                    # Exact E2 ECA hyperparameters
-│   ├── aqa_v9_config.yaml                    # Exact E3/E4 AQA V9 hyperparameters
+│   ├── aqa_v9_config.yaml                    # Exact E3/E4 AQA hyperparameters
 │   └── experiment_config.yaml                # DINOv3 checkpoint, preprocessing, seeds, LR/WD grid
 ├── src/
 │   ├── __init__.py
 │   ├── generate_leaf_masks.py                # Stage 1: rembg (u2net) binary leaf mask generator
 │   ├── augment_eca_e2.py                     # Stage 2: Offline E2 ECA generator
-│   ├── augment_aqa_e3_e4.py                  # Stage 3: Offline E3 & E4 AQA V9 generator
+│   ├── augment_aqa_e3_e4.py                  # Stage 3: Offline E3 & E4 AQA generator
 │   ├── extract_and_train_dinov3.py           # Stage 4: Frozen DINOv3 ViT-S/16 + 3-seed linear probe
 │   ├── run_shift_and_significance.py         # Stage 5: Pixel-level Wasserstein shift & Spearman alignment
 │   └── reproduce_tables_and_figures.py       # Stage 6: Regenerates all paper figures & tables from CSVs
@@ -148,7 +148,7 @@ python src/augment_eca_e2.py \
     --output-dir "data/Data Train E2 - PlantVillage + Environmental Context Augmentation" \
     --seed 42
 
-# Step 3: Generate E3 (AQA V9 on E1) and E4 (AQA V9 on E2) with matched SHA-256 seeds
+# Step 3: Generate E3 (AQA on E1) and E4 (AQA on E2) with matched SHA-256 seeds
 python src/augment_aqa_e3_e4.py --mode E3 \
     --input-dir "data/Data Train E1 - PlantVillage" \
     --output-dir "data/Data Train E3 - PlantVillage + Acquisition Quality Augmentation" \
@@ -176,12 +176,12 @@ python src/extract_and_train_dinov3.py \
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | **PlantDoc** (17 cls, n = 1,174) | E1 | PV Baseline | 44.92 ± 0.59 | 48.86 ± 0.46 | 50.03 ± 0.39 | 46.33 ± 0.51 |
 | **PlantDoc** | E2 | PV + ECA | **46.37 ± 0.45** | **50.69 ± 0.38** | **51.65 ± 0.40** | **48.01 ± 0.56** |
-| **PlantDoc** | E3 | PV + AQA (V9) | 44.43 ± 0.41 | 48.55 ± 0.26 | 49.49 ± 0.37 | 45.62 ± 0.62 |
+| **PlantDoc** | E3 | PV + AQA | 44.43 ± 0.41 | 48.55 ± 0.26 | 49.49 ± 0.37 | 45.62 ± 0.62 |
 | **PlantDoc** | E4 | PV + ECA → AQA | 45.20 ± 0.26 | 49.22 ± 0.29 | 49.86 ± 0.22 | 47.28 ± 0.10 |
 | **PlantDoc** | E5 | PlantSeg (Field) | **65.85 ± 0.60** | **69.52 ± 0.50** | **70.02 ± 0.66** | **66.62 ± 0.86** |
 | **PlantCity** (6 cls, n = 428) | E1 | PV Baseline | 21.49 ± 1.19 | 21.52 ± 1.10 | 23.60 ± 1.42 | 21.91 ± 1.40 |
 | **PlantCity** | E2 | PV + ECA | 28.82 ± 0.60 | 26.77 ± 0.69 | 26.01 ± 1.35 | 26.75 ± 1.22 |
-| **PlantCity** | E3 | PV + AQA (V9) | 14.27 ± 1.26 | 14.63 ± 1.44 | 16.90 ± 1.33 | 15.19 ± 1.10 |
+| **PlantCity** | E3 | PV + AQA | 14.27 ± 1.26 | 14.63 ± 1.44 | 16.90 ± 1.33 | 15.19 ± 1.10 |
 | **PlantCity** | E4 | PV + ECA → AQA | **35.48 ± 0.56** | **33.73 ± 0.47** | **33.80 ± 0.36** | **34.15 ± 0.42** |
 | **PlantCity** | E5 | PlantSeg (Field) | 31.66 ± 1.94 | 32.49 ± 1.64 | 31.85 ± 1.56 | 29.06 ± 1.66 |
 
@@ -189,7 +189,7 @@ python src/extract_and_train_dinov3.py \
 
 ## 8. Seeds, Hardware, and Runtime
 
-- **Random Seeds:** Global split and augmentation seed `42`; per-image AQA V9 seeds derived deterministically via SHA-256 (`42|PlantVillage|<relative_path>`); linear-probe training evaluated across 3 seeds.
+- **Random Seeds:** Global split and augmentation seed `42`; per-image AQA seeds derived deterministically via SHA-256 (`42|PlantVillage|<relative_path>`); linear-probe training evaluated across 3 seeds.
 - **Hardware:** Google Colab free tier — NVIDIA Tesla T4 GPU (16 GB VRAM) for E1 and E5 feature extraction and training; CPU runtime for offline E2–E4 extraction (`extract_train_sec = 490.42 s` for E2).
 - **Training Speed:** Linear probe training averaged **0.620 s to 0.983 s per run** once 384-d CLS embeddings were extracted.
 
