@@ -1,0 +1,22 @@
+# Acquisition-Quality Augmentation V9 (Conditions E3 and E4)
+experiment_version: v9
+global_random_seed: 42
+seed_namespace: PlantVillage
+jpeg_quality: 95
+apply_probability: 1.00         # All 5 active operations applied sequentially per image
+
+augmentation_order:
+  - down_sampling
+  - gaussian_blur
+  - motion_blur
+  - noise
+  - exposure_variations
+
+parameter_ranges:
+  downsample_scale: [0.80, 0.95]
+  gaussian_sigma: [0.30, 0.70]
+  motion_kernel_sizes: [3, 5]
+  motion_angle_degrees: [0.0, 180.0]
+  noise_std: [2.0, 6.0]
+  brightness: [-10.0, 10.0]
+  contrast: [0.90, 1.10]
