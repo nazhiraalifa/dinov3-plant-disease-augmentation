@@ -1,0 +1,34 @@
+# Environmental-Context Augmentation (ECA - Condition E2)
+random_seed: 42
+jpeg_quality: 95
+
+leaf_masking:
+  backend: rembg
+  model: u2net
+  only_mask: true
+  binary_threshold: 127
+  feather_radius_px: 2          # Gaussian blur kernel = 2*r + 1 = 5x5
+
+background_replacement:
+  probability: 1.00
+  background_source: VegAnn (449 field vegetation/soil images)
+  random_crop_scale: [0.60, 1.00]
+  horizontal_flip_prob: 0.50
+
+frame_composition:
+  probability: 0.70
+  base_occupancy: 0.72
+  occupancy_range: [0.65, 0.95]
+  rotation_deg: [-15.0, 15.0]
+  shift_fraction: [-0.15, 0.15]
+
+background_recomposition:
+  probability: 0.50
+  num_distractors: [1, 2]
+  distractor_scale: [0.25, 0.50]
+  distractor_rotation_deg: [-180.0, 180.0]
+  behind_probability: 0.75
+  front_probability: 0.25
+  max_front_occlusion: 0.15
+  core_erosion_ellipse_px: [15, 15]
+  front_placement_attempts: 12
