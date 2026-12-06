@@ -10,8 +10,8 @@ Deep learning models reach >99% accuracy on controlled laboratory leaf datasets 
 
 - **E1 (Baseline):** Unmodified PlantVillage laboratory images (n_train = 1,868; n_val = 467).
 - **E2 (+ECA):** PlantVillage with mask-restricted Environmental-Context Augmentation (`rembg` `u2net` leaf masks + 449 VegAnn natural vegetation backgrounds, mild framing, and lesion-protected multi-leaf recomposition).
-- **E3 (+AQA V9):** PlantVillage with global Acquisition-Quality Augmentation (down-sampling, Gaussian blur, directional motion blur, Gaussian sensor noise, and brightness/contrast shifts).
-- **E4 (+ECA -> AQA V9):** Sequential combination applying AQA V9 onto E2 images using matched per-image SHA-256 seeds.
+- **E3 (+AQA):** PlantVillage with global Acquisition-Quality Augmentation (down-sampling, Gaussian blur, directional motion blur, Gaussian sensor noise, and brightness/contrast shifts).
+- **E4 (+ECA -> AQA):** Sequential combination applying AQA V9 onto E2 images using matched per-image SHA-256 seeds.
 - **E5 (Field Reference):** Unaugmented real-field PlantSeg images (n_train = 1,488; n_val = 373).
 
 All five conditions are evaluated over **3 random seeds** on two strictly unseen external field test sets — **PlantDoc** (17 classes, n = 1,174) and **PlantCity** (6 overlapping classes evaluated inside the full 17-class head, n = 428) — using Macro-F1 (primary), Weighted-F1, Accuracy, Balanced Accuracy, paired bootstrap 95% CIs, Holm–Bonferroni corrected McNemar tests, and pixel-level Wasserstein-1 shift analysis across 10,562 images.
