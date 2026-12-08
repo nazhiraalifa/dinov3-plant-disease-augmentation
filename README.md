@@ -76,7 +76,7 @@ dinov3-plant-disease-augmentation/
 Tested on **Python 3.10 / 3.11** (Google Colab and local macOS/Linux):
 
 ```bash
-git clone <YOUR_GITHUB_REPO_URL>
+git clone https://github.com/nazhiraalifa/dinov3-plant-disease-augmentation
 cd dinov3-plant-disease-augmentation
 
 python -m venv .venv
