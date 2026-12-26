@@ -1,0 +1,84 @@
+================ RINGKASAN HASIL REVISI NAZHIRA ================
+Training config: AdamW, LR=0.005, batch_size=128, epochs=100 (conv=300), seeds=[42, 43, 44], fp32, no feature standardization, best internal-val Macro-F1 checkpoint, B=10000 paired bootstrap on seed-averaged logits.
+
+--- [1] TABLE IV + KONTROL λ-MATCHED + CEK KONVERGENSI (300ep) ---
+  TestSet      Key            Group  lambda  epochs  MacroF1_mean  MacroF1_sd  Delta_MF1_vs_E1  WeightedF1_mean  WeightedF1_sd  Acc_mean  BalAcc_mean
+ PlantDoc       E1     Main (λ=0.0)    0.00     100         44.86        1.33             0.00            48.84           1.12     50.06        46.33
+PlantCity       E1     Main (λ=0.0)    0.00     100         23.63        2.08             0.00            23.56           2.47     25.16        23.55
+ PlantDoc       E2     Main (λ=0.0)    0.00     100         46.52        0.57             1.66            50.88           0.34     51.70        48.12
+PlantCity       E2     Main (λ=0.0)    0.00     100         29.24        1.17             5.62            27.07           1.23     26.48        27.32
+ PlantDoc       E3     Main (λ=0.0)    0.00     100         44.49        0.25            -0.36            48.66           0.17     49.57        45.64
+PlantCity       E3     Main (λ=0.0)    0.00     100         15.80        1.27            -7.83            16.38           1.28     18.46        16.47
+ PlantDoc       E4    Main (λ=0.01)    0.01     100         45.55        0.38             0.69            49.65           0.42     50.28        47.37
+PlantCity       E4    Main (λ=0.01)    0.01     100         35.14        2.37            11.51            33.50           2.41     33.26        33.54
+ PlantDoc   E4_wd0    Control λ=0.0    0.00     100         45.58        0.35             0.72            49.71           0.33     50.37        47.54
+PlantCity   E4_wd0    Control λ=0.0    0.00     100         37.48        0.76            13.85            35.91           0.91     34.66        34.99
+ PlantDoc       E5     Main (λ=0.0)    0.00     100         65.11        0.35            20.25            68.84           0.27     68.88        65.43
+PlantCity       E5     Main (λ=0.0)    0.00     100         36.01        2.67            12.39            36.29           2.37     35.28        33.31
+ PlantDoc E1_wd001       All λ=0.01    0.01     100         44.50        1.65            -0.36            48.52           1.47     49.72        45.98
+PlantCity E1_wd001       All λ=0.01    0.01     100         23.23        2.13            -0.39            23.13           2.38     25.00        23.41
+ PlantDoc E2_wd001       All λ=0.01    0.01     100         46.55        0.61             1.69            50.88           0.37     51.70        48.15
+PlantCity E2_wd001       All λ=0.01    0.01     100         29.17        1.30             5.54            26.98           1.39     26.40        27.26
+ PlantDoc E3_wd001       All λ=0.01    0.01     100         44.49        0.31            -0.37            48.68           0.25     49.60        45.63
+PlantCity E3_wd001       All λ=0.01    0.01     100         15.71        1.26            -7.91            16.28           1.28     18.30        16.34
+ PlantDoc E5_wd001       All λ=0.01    0.01     100         65.11        0.27            20.25            68.86           0.20     68.91        65.45
+PlantCity E5_wd001       All λ=0.01    0.01     100         36.00        2.67            12.38            36.27           2.38     35.28        33.31
+ PlantDoc E4_ep300 Conv Check 300ep    0.01     300         45.55        0.38             0.69            49.65           0.42     50.28        47.37
+PlantCity E4_ep300 Conv Check 300ep    0.01     300         35.14        2.37            11.51            33.50           2.41     33.26        33.54
+ PlantDoc E5_ep300 Conv Check 300ep    0.00     300         65.31        0.65            20.45            68.98           0.45     68.97        65.54
+PlantCity E5_ep300 Conv Check 300ep    0.00     300         37.41        2.91            13.78            37.66           2.54     36.29        34.53
+
+--- [2] CEK KONVERGENSI L-BFGS (KONVEKS EKSAK) ---
+  TestSet   Cond  lambda  LBFGS_MacroF1  LBFGS_WeightedF1  LBFGS_Acc
+ PlantDoc     E1    0.00          43.75             47.30      48.64
+PlantCity     E1    0.00          20.30             20.23      22.43
+ PlantDoc     E2    0.00          44.09             48.63      50.60
+PlantCity     E2    0.00          24.68             22.96      22.66
+ PlantDoc     E3    0.00          43.74             48.71      50.17
+PlantCity     E3    0.00          17.77             18.18      22.90
+ PlantDoc     E4    0.01          45.36             49.89      50.85
+PlantCity     E4    0.01          39.35             37.84      38.32
+ PlantDoc E4_wd0    0.00          42.67             47.66      48.72
+PlantCity E4_wd0    0.00          23.06             21.22      24.53
+ PlantDoc     E5    0.00          63.09             67.09      66.87
+PlantCity     E5    0.00          32.80             33.61      35.05
+
+--- [3] PLANTCITY 6-WAY MASKED-LOGIT VS UNMASKED (REV-04) ---
+Condition Unmasked_MacroF1 Masked6_MacroF1  Gain_MacroF1_pp Unmasked_Acc  Masked6_Acc  AbsentClass_Pred_%
+       E1     23.63 ± 2.08    31.08 ± 2.73             7.46 25.16 ± 2.52 32.94 ± 2.83                8.41
+       E2     29.24 ± 1.17    37.52 ± 1.27             8.28 26.48 ± 1.05 35.51 ± 1.42               10.67
+       E3     15.80 ± 1.27    26.75 ± 0.86            10.95 18.46 ± 1.40 28.50 ± 1.30               11.14
+       E4     35.14 ± 2.37    41.93 ± 2.01             6.79 33.26 ± 1.56 41.51 ± 1.50               12.31
+   E4_wd0     37.48 ± 0.76    43.96 ± 0.96             6.48 34.66 ± 0.67 42.91 ± 0.97               12.23
+       E5     36.01 ± 2.67    43.74 ± 3.07             7.73 35.28 ± 1.64 44.24 ± 2.27               13.40
+
+--- [4] TABLE V SINGLE-SOURCE (SEED-AVERAGED LOGITS, MAIN E4 λ=0.01) ---
+  TestSet  RQ Comparison        dW_F1 [95% CI] p_Holm(W)        dM_F1 [95% CI] p_Holm(M)   n01/n10    chi2 (p_Holm)   Holm Sig
+ PlantDoc RQ1  E2 vs. E1   +2.17 [-0.52, 4.87]    0.4432   +1.92 [-0.99, 4.76]    0.7560 132 / 110    1.82 (0.7082)         No
+ PlantDoc RQ1  E3 vs. E1   -0.21 [-1.96, 1.54]    1.0000   -0.41 [-2.25, 1.39]    1.0000   51 / 58    0.33 (1.0000)         No
+ PlantDoc RQ2  E4 vs. E1   +0.10 [-2.52, 2.78]    1.0000   +0.01 [-2.82, 2.94]    1.0000 117 / 121    0.04 (1.0000)         No
+ PlantDoc RQ2  E4 vs. E2  -2.07 [-4.00, -0.13]    0.1910   -1.90 [-3.94, 0.16]    0.3520   52 / 78    4.81 (0.1417)         No
+ PlantDoc RQ2  E4 vs. E3   +0.31 [-2.44, 3.10]    1.0000   +0.42 [-2.54, 3.40]    1.0000 135 / 132    0.01 (1.0000)         No
+ PlantDoc RQ3  E5 vs. E1 +19.26 [16.08, 22.50]    0.0009 +19.37 [16.08, 22.75]    0.0009  312 / 99 109.35 (<0.0001)        Yes
+ PlantDoc RQ3  E5 vs. E2 +17.09 [13.92, 20.23]    0.0009 +17.46 [14.11, 20.84]    0.0009 292 / 101  91.86 (<0.0001)        Yes
+ PlantDoc RQ3  E5 vs. E3 +19.47 [16.37, 22.67]    0.0009 +19.78 [16.44, 23.10]    0.0009  316 / 96 116.41 (<0.0001)        Yes
+ PlantDoc RQ3  E5 vs. E4 +19.16 [16.02, 22.25]    0.0009 +19.36 [16.02, 22.67]    0.0009  315 / 98 112.97 (<0.0001)        Yes
+PlantCity RQ1  E2 vs. E1   +3.16 [-1.58, 7.92]    0.3924    +5.17 [1.07, 9.13]    0.0320   50 / 45    0.17 (1.0000)         No
+PlantCity RQ1  E3 vs. E1 -7.90 [-11.43, -4.50]    0.0009 -8.66 [-12.29, -5.25]    0.0009   11 / 41   16.17 (0.0003) Yes (Drop)
+PlantCity RQ2  E4 vs. E1  +11.05 [6.10, 16.00]    0.0009  +12.55 [8.04, 17.04]    0.0009   76 / 38   12.01 (0.0021)        Yes
+PlantCity RQ2  E4 vs. E2   +7.89 [4.28, 11.49]    0.0009   +7.39 [4.00, 10.85]    0.0009   47 / 14   16.79 (0.0003)        Yes
+PlantCity RQ2  E4 vs. E3 +18.95 [14.10, 23.85]    0.0009 +21.22 [16.89, 25.46]    0.0009   93 / 25  38.04 (<0.0001)        Yes
+PlantCity RQ3  E5 vs. E1  +12.54 [7.01, 17.96]    0.0009  +12.28 [6.58, 17.78]    0.0009   90 / 46   13.60 (0.0011)        Yes
+PlantCity RQ3  E5 vs. E2   +9.38 [3.66, 15.14]    0.0030   +7.11 [1.70, 12.61]    0.0264   93 / 54    9.82 (0.0052)        Yes
+PlantCity RQ3  E5 vs. E3 +20.44 [15.69, 25.12]    0.0009 +20.94 [16.20, 25.65]    0.0009   98 / 24  43.68 (<0.0001)        Yes
+PlantCity RQ3  E5 vs. E4   +1.49 [-4.30, 7.27]    0.6278   -0.27 [-5.98, 5.41]    0.9050   81 / 75    0.16 (1.0000)         No
+
+--- [5] BOOTSTRAP 95% CI UNTUK Δ_int (REV-08, REV-13) ---
+  TestSet E4_variant  Delta_int_MacroF1  M_CI_lo  M_CI_hi  p_boot_M                         Class_M  Delta_int_WeightedF1  W_CI_lo  W_CI_hi  p_boot_W                         Class_W
+ PlantDoc         E4              -1.50    -4.16     1.13      0.27 Additive / n.s. (CI includes 0)                 -1.87    -4.47     0.72      0.16 Additive / n.s. (CI includes 0)
+PlantCity         E4              16.05    11.51    20.65      0.00         Super-additive (CI > 0)                 15.79    11.08    20.42      0.00         Super-additive (CI > 0)
+ PlantDoc     E4_wd0              -1.59    -4.20     1.00      0.24 Additive / n.s. (CI includes 0)                 -1.71    -4.24     0.85      0.19 Additive / n.s. (CI includes 0)
+PlantCity     E4_wd0              17.44    12.72    22.23      0.00         Super-additive (CI > 0)                 17.33    12.49    22.17      0.00         Super-additive (CI > 0)
+
+Semua CSV tersimpan di: /content/drive/MyDrive/Revision_Nazhira_Output
+===============================================================
